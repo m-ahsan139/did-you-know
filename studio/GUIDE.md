@@ -32,5 +32,8 @@ Channel: Wolverine X. Every day: 3 cricket news Shorts and 1 upcoming schedule S
 
 ## Uploading
 - Windsor YouTube connector, account 305832, public, not made for kids, category 17 (Sports), language en.
+- Windsor's free plan allows 1 YouTube upload a day (it resets at 1 pm Pakistan time). Upload the biggest story there.
+- Upload the other 3 with Zapier's YouTube `upload_video` action, if a YouTube account is connected there. Check the channel is Wolverine X first.
+- If Zapier has no YouTube account, do not look for another way round: send the 3 files to the owner with SendUserFile, each with its title and description.
 - Title under 70 characters, true to the story. Description: one or two sentences plus #Shorts #cricket and 2 or 3 fitting tags.
 - Check the upload history first: never upload the same story twice, and never more than 4 in one day.
