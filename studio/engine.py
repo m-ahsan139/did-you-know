@@ -77,7 +77,7 @@ def _backdrop(c,t,kind):
         for i in range(-22,14):c.drawLine(i*90+o,0,i*90+o+1920,1920,paint(C.LINE,2,.28))
     elif kind=='rings':
         for i in range(12):c.drawCircle(540,760,i*130+t*20%130,paint(C.LINE,2,.3))
-def run(lines,scenes,palette='navy_amber',backdrop='dots',voice='am_michael',speed=1.12,root=110,beat=.5):
+def run(lines,scenes,palette='navy_amber',backdrop='dots',voice='am_michael',speed=1.12,root=110,beat=.5,show='TECH IN 30 SECONDS'):
     """Command line: `still` writes sheet.png, `full` writes <episode>.mp4."""
     assert len(lines)==len(scenes)
     for k,v in PALETTES[palette].items():setattr(C,k,v)
@@ -89,7 +89,7 @@ def run(lines,scenes,palette='navy_amber',backdrop='dots',voice='am_michael',spe
         s=skia.Surface(W,H);c=s.getCanvas();c.clear(C.BG);_backdrop(c,t,backdrop)
         i=max([n for n,q in enumerate(S) if q['s']-.15<=t] or [0]);q=S[i]
         c.save();scenes[i](c,t-q['s']+.15,q);c.restore();_caption(c,q,t)
-        text(c,'TECH IN 30 SECONDS',540,300,38,C.MUTE);box(c,90,215,900,10,5,C.CARD);box(c,90,215,max(10,900*t/T),10,5,C.ACC)
+        text(c,show,540,300,38,C.MUTE);box(c,90,215,900,10,5,C.CARD);box(c,90,215,max(10,900*t/T),10,5,C.ACC)
         return s.makeImageSnapshot()
     if sys.argv[1]=='still':
         ts=[x for q in S for x in((q['s']+q['e'])/2,q['e'])];rows=-(-len(ts)//6)
